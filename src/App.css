@@ -4,12 +4,12 @@
    The agent will read this file before touching any component.
    ============================================================ */
 :root {
-  --color-primary: ;         /* e.g. #E0142D — MediaMarkt red */
-  --color-background: ;      /* e.g. #1A1A1A — dark background */
-  --color-surface: ;         /* card / form background */
-  --color-text: ;            /* primary text */
-  --color-text-on-primary: ; /* text on primary-colored elements */
-  --color-border: ;          /* input / card borders */
+  --color-primary: #E0142D;         /* MediaMarkt red */
+  --color-background: #1A1A1A;      /* dark background */
+  --color-surface: #2A2A2A;         /* card / form background */
+  --color-text: #FFFFFF;            /* primary text */
+  --color-text-on-primary: #FFFFFF; /* white text on red buttons */
+  --color-border: #444444;          /* input / card borders */
 
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -99,11 +99,22 @@ body {
   margin-bottom: var(--spacing-lg);
 }
 
-.payment-method-option {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
+.payment-method-card {
+  flex: 1;
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+  text-align: center;
+}
+
+.payment-method-card--selected {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .form-group {

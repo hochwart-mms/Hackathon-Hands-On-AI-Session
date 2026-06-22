@@ -30,26 +30,16 @@ export default function CheckoutForm({ items, onOrderComplete }: CheckoutFormPro
       <h1>Pay with:</h1>
       <form onSubmit={handleSubmit}>
         <div className="payment-methods">
-          <label className="payment-method-option">
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="paypal"
-              checked={paymentMethod === 'paypal'}
-              onChange={() => setPaymentMethod('paypal')}
-            />
-            PayPal
-          </label>
-          <label className="payment-method-option">
-            <input
-              type="radio"
-              name="paymentMethod"
-              value="klarna"
-              checked={paymentMethod === 'klarna'}
-              onChange={() => setPaymentMethod('klarna')}
-            />
-            Klarna
-          </label>
+          {(['paypal', 'klarna'] as PaymentMethod[]).map((method) => (
+            <button
+              key={method}
+              type="button"
+              className={`payment-method-card${paymentMethod === method ? ' payment-method-card--selected' : ''}`}
+              onClick={() => setPaymentMethod(method)}
+            >
+              {method.charAt(0).toUpperCase() + method.slice(1)}
+            </button>
+          ))}
         </div>
 
         <div className="form-group">
