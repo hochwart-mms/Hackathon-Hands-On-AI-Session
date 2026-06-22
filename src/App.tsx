@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Cart from './components/Cart'
 import CheckoutForm from './components/CheckoutForm'
 import OrderConfirmation from './components/OrderConfirmation'
+import StepIndicator from './components/StepIndicator'
 import type { CartItem, Order } from './types/payment'
 
 // Step 0 = cart, 1 = checkout, 2 = confirmation
@@ -33,6 +34,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <StepIndicator currentStep={step} />
       {step === 0 && (
         <Cart items={CART_ITEMS} onCheckout={handleCheckout} />
       )}
